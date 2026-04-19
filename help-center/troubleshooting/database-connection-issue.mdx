@@ -1,0 +1,28 @@
+---
+title: Database Connection Issue
+description: Quick fix for connection errors in HolistIQ.
+---
+
+## Symptoms
+
+- Unable to connect to external database
+- Error: "Connection failed"
+
+## Quick Fix
+
+<Steps>
+  <Step title="Check credentials">
+    ````
+    Confirm database username and password in HolistIQ settings.
+    ````
+  </Step>
+  <Step title="Test network access">
+    ````bash
+    ping your-database-host.com
+    ````
+  </Step>
+  <Step title="Retry connection">
+    
+    Save settings and try reconnecting from the Integrations tab.
+  </Step>
+</Steps>

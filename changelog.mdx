@@ -1,0 +1,90 @@
+---
+title: Changelog
+description: Track the evolution of HolistIQ with detailed release notes on new features, improvements, and fixes.
+---
+
+## Recent Releases
+
+HolistIQ evolves rapidly to simplify your workflow automation. Review the latest updates below to see new automation tools, database enhancements, performance boosts, and critical fixes. Each release includes migration notes where changes impact your setup.
+
+<Callout kind="info">
+  Subscribe to our RSS feed or join the community Discord for instant release notifications.
+</Callout>
+
+<Update label="2024-10-15" description="v1.3.0" tags={["feature", "improvement"]}>
+## New Features
+
+- Visual database builder now supports real-time collaboration for teams.
+- Added 20+ new integrations including Slack, Google Sheets, and Zapier.
+
+## Improvements
+
+- Enhanced automation engine performance by 40% for complex workflows.
+- Upgraded UI with drag-and-drop node editing for faster workflow design.
+
+## Bug Fixes
+
+- Fixed sync issues between visual databases and external APIs.
+- Resolved canvas rendering glitches on high-DPI displays.
+</Update>
+
+<Update label="2024-09-25" description="v1.2.1" tags={["bugfix", "security"]}>
+## Bug Fixes
+
+- Patched potential XSS vulnerability in custom integration scripts.
+- Corrected workflow execution failures during peak hours.
+
+## Improvements
+
+- Optimized database query caching for sub-`100ms` response times.
+- Improved error logging with detailed stack traces for debugging.
+
+## Migration Notes
+
+No breaking changes. Update via your dashboard or CLI:
+````bash
+npm update holistiq-cli
+````
+</Update>
+
+<Update label="2024-09-10" description="v1.2.0" tags={["feature", "breaking"]}>
+## New Features
+
+- Introduced conditional logic nodes for advanced workflow branching.
+- Native support for custom JavaScript functions in automations.
+
+## Breaking Changes
+
+- Deprecated legacy node format. Workflows using old nodes require conversion.
+
+## Migration Notes
+
+<Steps>
+  <Step title="Backup Workflows" icon="database">
+    Export all active workflows from the dashboard.
+  </Step>
+  <Step title="Update Nodes" icon="settings">
+    Open each workflow and replace deprecated nodes using the auto-migrate tool.
+  </Step>
+  <Step title="Test & Deploy" icon="rocket">
+    Run tests and redeploy to production.
+  </Step>
+</Steps>
+</Update>
+
+## Upgrade Instructions
+
+Always test updates in a staging environment first.
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="book-open" href="/quickstart">
+    Install and set up HolistIQ in minutes.
+  </Card>
+  <Card title="Migration Guide" icon="arrow-right" href="/configuration">
+    Detailed steps for version upgrades.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Found a bug? Report it on GitHub with reproduction steps.
+</Callout>

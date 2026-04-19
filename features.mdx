@@ -1,0 +1,147 @@
+---
+title: Core Features of HolistIQ
+description: Dive into the main capabilities of HolistIQ, from building visual databases to automating complex workflows for efficient data management.
+---
+
+## Overview
+
+HolistIQ simplifies workflow automation with visual databases and seamless integrations. You can design intuitive data structures, automate repetitive tasks, collaborate in real-time, and gain insights through powerful visualizations. This guide covers the core features to help you get started.
+
+<Columns cols={2}>
+  <Card title="Visual Databases" icon="database" href="#visual-databases">
+    Build drag-and-drop databases without coding.
+  </Card>
+  <Card title="Automation Workflows" icon="zap" href="#automation-workflows">
+    Create no-code automations that connect your data.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="#collaboration">
+    Work together seamlessly on shared projects.
+  </Card>
+  <Card title="Data Analysis" icon="bar-chart-3" href="#analysis">
+    Visualize and analyze data with built-in tools.
+  </Card>
+</Columns>
+
+## Visual Databases
+
+Design and manage visual databases using HolistIQ's intuitive interface. Drag fields like text, numbers, dates, and relations onto a canvas to create structured data models.
+
+<Steps>
+  <Step title="Create a New Database" icon="plus">
+    Click the `+ New Database` button in your dashboard.
+    
+    Select a template or start blank.
+  </Step>
+  <Step title="Add Fields" icon="settings">
+    Drag field types from the sidebar:
+    
+````javascript
+// Example field configuration (JSON export)
+{
+  "name": "Task Name",
+  "type": "text",
+  "required": true
+}
+````
+  </Step>
+  <Step title="Add Records" icon="plus-circle">
+    Enter data via the grid view or forms.
+    
+    Use filters and views to organize records.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Export your database schema as JSON for backups or migrations.
+</Callout>
+
+## Automation Workflows
+
+Build and deploy no-code workflows that trigger actions based on database changes.
+
+```mermaid
+graph TD
+    A[Record Created] --> B[Trigger]
+    B --> C{Condition Check}
+    C -- Yes --> D[Send Email]
+    C -- No --> E[Update Record]
+    D --> F[Complete]
+    E --> F
+```
+
+<Expandable title="Advanced Triggers" default-open="false">
+  Connect to external services via webhooks.
+  
+  ```javascript
+  // Webhook payload example
+  fetch('https://your-webhook-url.com/workflow', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      event: 'record.updated',
+      data: { id: 123, status: 'approved' }
+    })
+  });
+  ```
+</Expandable>
+
+## Team Collaboration
+
+Collaborate on projects with real-time editing, comments, and permissions.
+
+<Tabs>
+  <Tab title="Invite Team" icon="users">
+    Share a project link or add emails from the members panel.
+    
+    Set roles: Viewer, Editor, Admin.
+  </Tab>
+  <Tab title="Comments & Mentions" icon="message-circle">
+    Highlight cells and `@mention` teammates.
+    
+    Resolve comments to track changes.
+  </Tab>
+</Tabs>
+
+## Data Analysis
+
+Analyze data using built-in charts, pivots, and dashboards.
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+// Embed chart in custom app
+const chartData = await fetch('https://api.example.com/charts/1/data');
+console.log(chartData);
+```
+
+```python
+# Python integration example
+import requests
+response = requests.get('https://api.example.com/charts/1/data')
+print(response.json())
+```
+</CodeGroup>
+
+<Callout kind="success">
+  Save dashboards as templates for reuse across projects.
+</Callout>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="book-open" href="/quickstart">
+    Set up your first project.
+  </Card>
+  <Card title="API Reference" icon="code" href="/api-reference" horizontal>
+    Integrate with custom code.
+  </Card>
+</Columns>
+
+<Expandable title="Frequently Asked Questions">
+  ### Can I import from spreadsheets?
+  
+  Yes, upload CSV or Excel files directly.
+  
+  ### Are automations real-time?
+  
+  Triggers fire instantly on database changes.
+</Expandable>

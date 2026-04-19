@@ -20,12 +20,12 @@
             "icon": "rocket",
             "pages": [
               {
-                "title": "Introduction",
+                "title": "Spiritual Intelligence Overview",
                 "path": "introduction",
                 "icon": "home"
               },
               {
-                "title": "Quickstart",
+                "title": "Getting Started",
                 "path": "quickstart",
                 "icon": "zap"
               }
@@ -36,12 +36,12 @@
             "icon": "layers",
             "pages": [
               {
-                "title": "Features",
+                "title": "Core Concepts",
                 "path": "features",
                 "icon": "file-text"
               },
               {
-                "title": "Integrations",
+                "title": "Resources & Connections",
                 "path": "integrations",
                 "icon": "link"
               }
@@ -54,7 +54,7 @@
         "icon": "help-circle",
         "pages": [
           {
-            "title": "Help Center",
+            "title": "Resource Hub",
             "path": "help-center",
             "icon": "home"
           },
@@ -75,7 +75,7 @@
             "expandable": false,
             "pages": [
               {
-                "title": "Database Connection Issue",
+                "title": "Follow-Through Issues",
                 "path": "help-center/troubleshooting/database-connection-issue"
               }
             ]
@@ -86,7 +86,7 @@
             "expandable": false,
             "pages": [
               {
-                "title": "Automate Workflow with Spiritual Intelligence",
+                "title": "Apply Spiritual Intelligence",
                 "path": "help-center/guides/automate-workflow-with-spiritual-intelligence"
               }
             ]
@@ -98,7 +98,7 @@
         "icon": "clock",
         "pages": [
           {
-            "title": "Release History",
+            "title": "Updates & Reflections",
             "path": "changelog",
             "icon": "history"
           }

@@ -1,147 +1,63 @@
 ---
-title: Core Features of HolistIQ
-description: Dive into the main capabilities of HolistIQ, from building visual databases to automating complex workflows for efficient data management.
+title: Core Concepts of Spiritual Intelligence
+description: Understand the key themes that shape discernment, leadership wisdom, and Kingdom impact.
 ---
 
-## Overview
+Spiritual intelligence, in this site’s context, is the practiced ability to discern God’s direction, stay aligned with Scripture, and lead with humility, service, and faithfulness. It is less about information alone and more about how prayer, study, community, and action come together in everyday leadership.
 
-HolistIQ simplifies workflow automation with visual databases and seamless integrations. You can design intuitive data structures, automate repetitive tasks, collaborate in real-time, and gain insights through powerful visualizations. This guide covers the core features to help you get started.
+## Thematic pillars
 
-<Columns cols={2}>
-  <Card title="Visual Databases" icon="database" href="#visual-databases">
-    Build drag-and-drop databases without coding.
-  </Card>
-  <Card title="Automation Workflows" icon="zap" href="#automation-workflows">
-    Create no-code automations that connect your data.
-  </Card>
-  <Card title="Team Collaboration" icon="users" href="#collaboration">
-    Work together seamlessly on shared projects.
-  </Card>
-  <Card title="Data Analysis" icon="bar-chart-3" href="#analysis">
-    Visualize and analyze data with built-in tools.
-  </Card>
-</Columns>
+### Discernment & alignment
 
-## Visual Databases
+Discernment is the habit of slowing down long enough to notice what God may be inviting you to do. It helps you test motives, align with Scripture, and recognize the difference between noise and direction.
 
-Design and manage visual databases using HolistIQ's intuitive interface. Drag fields like text, numbers, dates, and relations onto a canvas to create structured data models.
+**What it looks like:** you pause before making decisions, compare options against prayer and Scripture, and choose the path that best reflects obedience and wisdom.
 
-<Steps>
-  <Step title="Create a New Database" icon="plus">
-    Click the `+ New Database` button in your dashboard.
-    
-    Select a template or start blank.
-  </Step>
-  <Step title="Add Fields" icon="settings">
-    Drag field types from the sidebar:
-    
-````javascript
-// Example field configuration (JSON export)
-{
-  "name": "Task Name",
-  "type": "text",
-  "required": true
-}
-````
-  </Step>
-  <Step title="Add Records" icon="plus-circle">
-    Enter data via the grid view or forms.
-    
-    Use filters and views to organize records.
-  </Step>
-</Steps>
+### Connection & community
 
-<Callout kind="tip">
-  Export your database schema as JSON for backups or migrations.
-</Callout>
+Spiritual intelligence grows in relationship. The faith site emphasizes deeper connection, shared encouragement, and outward movement that reflects the Acts 1:8 pattern of witness and expansion.
 
-## Automation Workflows
+**What it looks like:** you stay connected to people who sharpen your faith, you listen with care, and you look for ways to strengthen community rather than isolate.
 
-Build and deploy no-code workflows that trigger actions based on database changes.
+### Kingdom impact
 
-```mermaid
-graph TD
-    A[Record Created] --> B[Trigger]
-    B --> C{Condition Check}
-    C -- Yes --> D[Send Email]
-    C -- No --> E[Update Record]
-    D --> F[Complete]
-    E --> F
-```
+The goal is not just insight; it is fruit. Kingdom impact shows up when leadership choices strengthen trust, advance purpose, and bless others beyond the immediate moment.
 
-<Expandable title="Advanced Triggers" default-open="false">
-  Connect to external services via webhooks.
-  
-  ```javascript
-  // Webhook payload example
-  fetch('https://your-webhook-url.com/workflow', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      event: 'record.updated',
-      data: { id: 123, status: 'approved' }
-    })
-  });
-  ```
-</Expandable>
+**What it looks like:** your decisions improve character, increase clarity, and create outcomes that are both practical and spiritually grounded.
 
-## Team Collaboration
+### Scripture-based formation
 
-Collaborate on projects with real-time editing, comments, and permissions.
+Spiritual intelligence is formed through steady study. Scripture gives language for discernment, correction, hope, and direction, and regular reflection keeps those truths active in daily life.
 
-<Tabs>
-  <Tab title="Invite Team" icon="users">
-    Share a project link or add emails from the members panel.
-    
-    Set roles: Viewer, Editor, Admin.
-  </Tab>
-  <Tab title="Comments & Mentions" icon="message-circle">
-    Highlight cells and `@mention` teammates.
-    
-    Resolve comments to track changes.
-  </Tab>
-</Tabs>
+**What it looks like:** you return to reading with consistency, notice repeated themes, and let Scripture shape how you speak, decide, and serve.
 
-## Data Analysis
+### Prayer & communion
 
-Analyze data using built-in charts, pivots, and dashboards.
+Prayer is not an accessory to spiritual intelligence; it is one of its main rhythms. The site’s emphasis on prayer and the names of God points to a life that depends on communion, worship, and trust.
 
-<CodeGroup tabs="JavaScript,Python">
-```javascript
-// Embed chart in custom app
-const chartData = await fetch('https://api.example.com/charts/1/data');
-console.log(chartData);
-```
+**What it looks like:** you pray before acting, use simple prompts to stay centered, and remember God’s character as you lead.
 
-```python
-# Python integration example
-import requests
-response = requests.get('https://api.example.com/charts/1/data')
-print(response.json())
-```
-</CodeGroup>
+### Leadership posture
 
-<Callout kind="success">
-  Save dashboards as templates for reuse across projects.
-</Callout>
+Leadership posture matters as much as strategy. Humility, stewardship, and service protect spiritual intelligence from becoming self-focused or performative.
 
-## Next Steps
+**What it looks like:** you lead with gentleness, carry responsibility carefully, and measure success by faithfulness as well as results.
+
+## In practice
+
+Use these core concepts as a lens for the rest of the site. Begin with the quickstart, then revisit the guide whenever you need to move from understanding into action.
 
 <Columns cols={2}>
   <Card title="Quickstart" icon="book-open" href="/quickstart">
-    Set up your first project.
+    Follow a simple rhythm for study, prayer, action, and reflection.
   </Card>
-  <Card title="API Reference" icon="code" href="/api-reference" horizontal>
-    Integrate with custom code.
+  <Card title="FAQ" icon="help-circle" href="/help-center/faq/what-is-spiritual-intelligence">
+    Read a concise explanation of the framework.
+  </Card>
+  <Card title="Practical guide" icon="zap" href="/help-center/guides/automate-workflow-with-spiritual-intelligence">
+    Apply the ideas to a real situation step by step.
+  </Card>
+  <Card title="Help Center" icon="home" href="/help-center">
+    Find more guidance, troubleshooting help, and related resources.
   </Card>
 </Columns>
-
-<Expandable title="Frequently Asked Questions">
-  ### Can I import from spreadsheets?
-  
-  Yes, upload CSV or Excel files directly.
-  
-  ### Are automations real-time?
-  
-  Triggers fire instantly on database changes.
-</Expandable>

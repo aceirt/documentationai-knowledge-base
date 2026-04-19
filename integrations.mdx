@@ -1,207 +1,58 @@
 ---
-title: Integrations with HolistIQ
-description: Learn how to connect HolistIQ to third-party services, set up webhooks, and extend functionality for a fully integrated workflow ecosystem.
+title: Resources & Connections
+description: Explore study notes, downloads, communities, and linked materials that support spiritual intelligence and leadership growth.
 ---
 
-## Overview
+Use this page as a simple weekly map: choose one resource, spend time with it, and return to the FAQ if you get stuck.
 
-HolistIQ simplifies workflow automation by connecting seamlessly to your favorite tools. Use built-in integrations for popular apps, webhooks for real-time syncs, and the REST API for custom solutions. Start with no-code connections or dive into advanced setups.
-
-<Columns cols={3}>
-  <Card title="Popular Apps" icon="zap" href="#popular-apps">
-    Connect Slack, Google Workspace, and more in minutes.
+<Columns cols={2}>
+  <Card title="Sunday service messages" icon="message-circle" href="https://faith.drtracie.com" target="_blank">
+    Start with the homepage stream of sermons and message content for weekly encouragement and leadership insight.
   </Card>
-  <Card title="Webhooks" icon="link" href="#webhooks">
-    Enable instant data updates across systems.
+  <Card title="Prayer & study materials" icon="book-open" href="https://faith.drtracie.com" target="_blank">
+    Use the site’s prayer and study emphasis to anchor your reading, reflection, and daily practice.
   </Card>
-  <Card title="Custom API" icon="code" href="#api">
-    Build tailored integrations with full API access.
+  <Card title="Names of God themes" icon="sparkles" href="https://faith.drtracie.com/post/names-of-god" target="_blank">
+    Read the one-page guide for a focused way to pray Scripture and remember God’s character.
+  </Card>
+  <Card title="Biblical feasts & traditions" icon="calendar" href="https://faith.drtracie.com/post/thanksgiving2025" target="_blank">
+    Explore the feasts-and-traditions theme for leadership rhythms shaped by worship and remembrance.
+  </Card>
+  <Card title="Downloadable notes & guides" icon="download" href="https://portal.drtracie.com/courses/offers/e9232f2e-423f-4d2b-b3b1-e148da895889" target="_blank">
+    Access downloadable eBooks, presentations, videos, and templates when you want a deeper study pack.
+  </Card>
+  <Card title="Community & connection" icon="users" href="https://portal.drtracie.com/communities/groups/heartfelt-connections" target="_blank">
+    Join connection-oriented spaces that support prayer, conversation, and mutual growth.
+  </Card>
+  <Card title="Blog-style message archive" icon="book-text" href="https://faith.drtracie.com" target="_blank">
+    Browse article-style posts for themes like Kingdom impact, Acts 1:8 expansion, and leadership formation.
+  </Card>
+  <Card title="Books and extended study" icon="library" href="https://books.drtracie.com/acts10-page" target="_blank">
+    Follow the book and study trail when you want a longer reading path beyond the homepage.
   </Card>
 </Columns>
 
-## Popular App Integrations
+## Pair resources with a practice
 
-Connect HolistIQ to everyday tools without writing code. Use the dashboard at `https://dashboard.example.com/integrations` to authorize and configure.
-
-<Tabs>
-  <Tab title="Slack" icon="message-circle">
-    Send notifications from HolistIQ workflows to Slack channels.
-
-    <Steps>
-      <Step title="Authorize Slack" icon="key">
-        In HolistIQ dashboard, select Slack and click "Connect". Authorize the app in Slack.
-      </Step>
-      <Step title="Select Channel" icon="hash">
-        Choose your channel and map workflow events to messages.
-      </Step>
-      <Step title="Test Connection" icon="play">
-        Trigger a test event to verify messages appear in Slack.
-      </Step>
-    </Steps>
-
-    <Callout kind="tip">
-      Map dynamic fields like `{workflow.name}` and `{user.email}` using the variable picker.
-    </Callout>
-  </Tab>
-  <Tab title="Google Workspace" icon="mail">
-    Sync records with Google Sheets or Calendar.
-
-    <Steps>
-      <Step title="Connect Google" icon="external-link">
-        Grant HolistIQ access to Google Workspace via OAuth.
-      </Step>
-      <Step title="Map Fields" icon="settings">
-        Link HolistIQ fields to Sheets columns or Calendar events.
-      </Step>
-      <Step title="Automate Sync" icon="refresh-cw">
-        Set triggers for two-way sync on record updates.
-      </Step>
-    </Steps>
-  </Tab>
-</Tabs>
-
-## Configuring Webhooks
-
-Webhooks push real-time updates from HolistIQ to your services. Configure them in the dashboard under Integrations > Webhooks.
-
-<Steps>
-  <Step title="Create Webhook" icon="plus">
-    Click "New Webhook", name it, and select events like `record.created` or `workflow.completed`.
-  </Step>
-  <Step title="Set Endpoint" icon="globe">
-    Enter your endpoint URL, e.g., `https://your-webhook-url.com/holistiq`.
-  </Step>
-  <Step title="Add Secret" icon="lock">
-    Generate and copy the signing secret for verification.
-  </Step>
-  <Step title="Test & Activate" icon="check-circle">
-    Send a test payload and activate the webhook.
-  </Step>
-</Steps>
-
-<CodeGroup tabs="Node.js,Python">
-  ```javascript
-  const crypto = require('crypto');
-  app.post('/holistiq', (req, res) => {
-    const signature = req.headers['x-holistiq-signature'];
-    const payload = JSON.stringify(req.body);
-    const expected = 'sha256=' + crypto.createHmac('sha256', 'YOUR_WEBHOOK_SECRET').update(payload).digest('hex');
-    if (crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected))) {
-      console.log('Verified:', req.body);
-      res.status(200).send('OK');
-    } else {
-      res.status(401).send('Unauthorized');
-    }
-  });
-  ```
-  ```python
-  import hmac
-  import hashlib
-  from flask import Flask, request
-
-  app = Flask(__name__)
-  SECRET = 'YOUR_WEBHOOK_SECRET'
-
-  @app.route('/holistiq', methods=['POST'])
-  def webhook():
-      signature = request.headers.get('X-Holistiq-Signature')
-      payload = request.get_data()
-      expected = 'sha256=' + hmac.new(SECRET.encode(), payload, hashlib.sha256).hexdigest()
-      if hmac.compare_digest(signature, expected):
-          print('Verified:', request.json)
-          return 'OK', 200
-      return 'Unauthorized', 401
-  ```
-</CodeGroup>
-
-```mermaid
-sequenceDiagram
-    participant H as HolistIQ
-    participant Y as Your App
-    H->>Y: POST /webhook<br/>X-Holistiq-Signature
-    Y->>Y: Verify HMAC
-    Y-->>H: 200 OK
-```
-
-## Using the API for Custom Integrations
-
-Access full functionality via REST API at `https://api.example.com/v1`. Authenticate with `Authorization: Bearer YOUR_API_KEY`.
-
-<Request tabs="Create Record,cURL">
-  ```javascript
-  const response = await fetch('https://api.example.com/v1/records', {
-    method: 'POST',
-    headers: {
-      'Authorization': 'Bearer YOUR_API_KEY',
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      databaseId: 'db_123',
-      fields: { name: 'New Record', status: 'active' }
-    })
-  });
-  const data = await response.json();
-  ```
-  ```bash
-  curl -X POST https://api.example.com/v1/records \
-    -H "Authorization: Bearer YOUR_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "databaseId": "db_123",
-      "fields": { "name": "New Record", "status": "active" }
-    }'
-  ```
-</Request>
-
-<Response tabs="200,400">
-  ```json
-  {
-    "success": true,
-    "data": {
-      "id": "rec_abc123",
-      "fields": { "name": "New Record", "status": "active" }
-    }
-  }
-  ```
-  ```json
-  {
-    "error": "Invalid databaseId",
-    "message": "Database not found"
-  }
-  ```
-</Response>
-
-<ParamField path="databaseId" param-type="string" required="true">
-  ID of the target database.
-</ParamField>
-
-<ParamField body="fields" param-type="object" required="true">
-  Record data as key-value pairs.
-</ParamField>
-
-## Troubleshooting Common Issues
-
-<ExpandableGroup>
-  <Expandable title="Webhook not triggering" default-open="true">
-    Check endpoint status (must return 200), verify signing secret, and review HolistIQ logs for retries.
-  </Expandable>
-  <Expandable title="OAuth connection fails">
-    Ensure scopes match (e.g., `sheets.readonly`), clear cache, and re-authorize.
-  </Expandable>
-  <Expandable title="API rate limits">
-    HolistIQ enforces 100 requests/minute. Implement exponential backoff on 429 errors.
-  </Expandable>
-</ExpandableGroup>
-
-<Callout kind="alert">
-  Always use HTTPS endpoints and keep secrets secure. Rotate API keys regularly.
+<Callout kind="info">
+  - **Message or article** → read one section slowly → write one sentence about what God may be highlighting.
+  - **Prayer or study material** → pray the theme aloud → note one action you can take today.
+  - **Community or download** → share it with someone else → reflect on how connection deepens discernment.
 </Callout>
 
+## Related help
+
 <Columns cols={2}>
-  <Card title="API Reference" icon="book-open" href="/api-reference" horizontal>
-    Full endpoint details and SDKs.
+  <Card title="Help Center" icon="help-circle" href="/help-center" horizontal>
+    Return to the hub when you need a clearer starting point.
   </Card>
-  <Card title="Support" icon="help-circle" href="/support" horizontal>
-    Contact us for integration help.
+  <Card title="What is spiritual intelligence?" icon="book-open" href="/help-center/faq/what-is-spiritual-intelligence" horizontal>
+    Review the core definition before choosing a resource.
+  </Card>
+  <Card title="Practical guide" icon="zap" href="/help-center/guides/automate-workflow-with-spiritual-intelligence" horizontal>
+    Move from reading into a repeatable practice.
+  </Card>
+  <Card title="Follow-through issues" icon="alert-circle" href="/help-center/troubleshooting/database-connection-issue" horizontal>
+    Get support when the rhythm feels difficult to maintain.
   </Card>
 </Columns>

@@ -10,6 +10,66 @@
     }
   },
   "navigation": {
-    "pages": []
+    "pages": [
+      {
+        "group": "Learning & Overview",
+        "pages": [
+          {
+            "title": "Start Here",
+            "path": "start-here"
+          },
+          {
+            "title": "Quickstart",
+            "path": "quickstart"
+          },
+          {
+            "title": "Features",
+            "path": "features"
+          },
+          {
+            "title": "Integrations",
+            "path": "integrations"
+          }
+        ]
+      },
+      {
+        "group": "Ministry Content",
+        "pages": [
+          {
+            "title": "Sermon Notes",
+            "path": "sermon-notes"
+          },
+          {
+            "title": "Sermon Notes and Blogs",
+            "path": "sermon-notes-and-blogs"
+          }
+        ]
+      },
+      {
+        "title": "Changelog",
+        "path": "changelog"
+      },
+      {
+        "group": "Help Center",
+        "pages": [
+          {
+            "title": "Help Center",
+            "path": "help-center"
+          },
+          {
+            "title": "What is spiritual intelligence?",
+            "path": "help-center/faq/what-is-spiritual-intelligence"
+          },
+          {
+            "title": "Automate workflow with spiritual intelligence",
+            "path": "help-center/guides/automate-workflow-with-spiritual-intelligence"
+          },
+          {
+            "title": "Database connection issue",
+            "path": "help-center/troubleshooting/database-connection-issue"
+          }
+        ]
+      }
+    ]
   }
 }

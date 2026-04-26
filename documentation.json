@@ -10,107 +10,113 @@
     }
   },
   "navigation": {
-    "dropdowns": [
+    "products": [
       {
-        "dropdown": "Sermon Notes and Blogs",
-        "icon": "lucide-notebook-pen",
-        "path": "sermon-notes-and-blogs",
+        "product": "Sermon Notes",
+        "path": "sermon-notes",
         "dropdowns": [
           {
-            "dropdown": "Welcome",
-            "icon": "cross",
-            "path": "welcome",
-            "tabs": [
+            "dropdown": "Sermon Notes and Blogs",
+            "icon": "lucide-notebook-pen",
+            "path": "sermon-notes-and-blogs",
+            "dropdowns": [
               {
-                "tab": "Welcome",
-                "icon": "book",
-                "groups": [
+                "dropdown": "Welcome",
+                "icon": "cross",
+                "path": "welcome",
+                "tabs": [
                   {
-                    "group": "Getting Started",
-                    "icon": "rocket",
+                    "tab": "Welcome",
+                    "icon": "book",
+                    "groups": [
+                      {
+                        "group": "Getting Started",
+                        "icon": "rocket",
+                        "pages": [
+                          {
+                            "title": "Spiritual Intelligence Overview",
+                            "path": "introduction",
+                            "icon": "home"
+                          },
+                          {
+                            "title": "Getting Started",
+                            "path": "quickstart",
+                            "icon": "zap"
+                          }
+                        ]
+                      },
+                      {
+                        "group": "Core Concepts",
+                        "icon": "layers",
+                        "pages": [
+                          {
+                            "title": "Core Concepts",
+                            "path": "features",
+                            "icon": "file-text"
+                          },
+                          {
+                            "title": "Resources & Connections",
+                            "path": "integrations",
+                            "icon": "link"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tab": "Help Center",
+                    "icon": "help-circle",
                     "pages": [
                       {
-                        "title": "Spiritual Intelligence Overview",
-                        "path": "introduction",
+                        "title": "Resource Hub",
+                        "path": "help-center",
                         "icon": "home"
                       },
                       {
-                        "title": "Getting Started",
-                        "path": "quickstart",
-                        "icon": "zap"
-                      }
-                    ]
-                  },
-                  {
-                    "group": "Core Concepts",
-                    "icon": "layers",
-                    "pages": [
-                      {
-                        "title": "Core Concepts",
-                        "path": "features",
-                        "icon": "file-text"
+                        "group": "FAQs",
+                        "icon": "help-circle",
+                        "expandable": false,
+                        "pages": [
+                          {
+                            "title": "What is Spiritual Intelligence?",
+                            "path": "help-center/faq/what-is-spiritual-intelligence"
+                          }
+                        ]
                       },
                       {
-                        "title": "Resources & Connections",
-                        "path": "integrations",
-                        "icon": "link"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "tab": "Help Center",
-                "icon": "help-circle",
-                "pages": [
-                  {
-                    "title": "Resource Hub",
-                    "path": "help-center",
-                    "icon": "home"
-                  },
-                  {
-                    "group": "FAQs",
-                    "icon": "help-circle",
-                    "expandable": false,
-                    "pages": [
+                        "group": "Troubleshooting",
+                        "icon": "alert-circle",
+                        "expandable": false,
+                        "pages": [
+                          {
+                            "title": "Follow-Through Issues",
+                            "path": "help-center/troubleshooting/database-connection-issue"
+                          }
+                        ]
+                      },
                       {
-                        "title": "What is Spiritual Intelligence?",
-                        "path": "help-center/faq/what-is-spiritual-intelligence"
+                        "group": "Guides",
+                        "icon": "book-open",
+                        "expandable": false,
+                        "pages": [
+                          {
+                            "title": "Apply Spiritual Intelligence",
+                            "path": "help-center/guides/automate-workflow-with-spiritual-intelligence"
+                          }
+                        ]
                       }
                     ]
                   },
                   {
-                    "group": "Troubleshooting",
-                    "icon": "alert-circle",
-                    "expandable": false,
+                    "tab": "Changelog",
+                    "icon": "clock",
                     "pages": [
                       {
-                        "title": "Follow-Through Issues",
-                        "path": "help-center/troubleshooting/database-connection-issue"
+                        "title": "Updates & Reflections",
+                        "path": "changelog",
+                        "icon": "history"
                       }
                     ]
-                  },
-                  {
-                    "group": "Guides",
-                    "icon": "book-open",
-                    "expandable": false,
-                    "pages": [
-                      {
-                        "title": "Apply Spiritual Intelligence",
-                        "path": "help-center/guides/automate-workflow-with-spiritual-intelligence"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "tab": "Changelog",
-                "icon": "clock",
-                "pages": [
-                  {
-                    "title": "Updates & Reflections",
-                    "path": "changelog",
-                    "icon": "history"
                   }
                 ]
               }
